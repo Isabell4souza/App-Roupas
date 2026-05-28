@@ -21,14 +21,20 @@ export default function AppTabs() {
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
-          <TabTrigger name="home" href="/" asChild>
+          <TabTrigger name="Home"e href="/" asChild>
             <TabButton>Home</TabButton>
           </TabTrigger>
-          <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
+          <TabTrigger name="cadastro" href="/explore" asChild>
+            <TabButton>Cadastro</TabButton>
+          </TabTrigger>
+          <TabTrigger name="login" href="/entrar" asChild>
+            <TabButton>Login</TabButton>
           </TabTrigger>
           <TabTrigger name="roupa" href="/roupa" asChild>
             <TabButton>Roupas</TabButton>
+          </TabTrigger>
+          <TabTrigger name="carrinho" href="/carrinho" asChild>
+            <TabButton>Carrinho</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -63,16 +69,7 @@ export function CustomTabList(props: TabListProps) {
 
         {props.children}
 
-        <ExternalLink href="https://docs.expo.dev" asChild>
-          <Pressable style={styles.externalPressable}>
-            <ThemedText type="link">Docs</ThemedText>
-            <SymbolView
-              tintColor={colors.text}
-              name={{ ios: 'arrow.up.right.square', web: 'link' }}
-              size={12}
-            />
-          </Pressable>
-        </ExternalLink>
+       
       </ThemedView>
     </View>
   );
