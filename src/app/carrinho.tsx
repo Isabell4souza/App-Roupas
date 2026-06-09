@@ -1,122 +1,51 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  FlatList,
-  Image,
   TouchableOpacity,
-  Alert,
 } from 'react-native';
+import { useRouter } from 'expo-router';
 
 export default function Carrinho() {
-  const [produtos, setProdutos] = useState([
-    {
-      id: '1',
-      nome: 'Camiseta Oversized',
-      preco: 89.9,
-      imagem:
-        'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab',
-    },
-    {
-      id: '2',
-      nome: 'Jaqueta Jeans',
-      preco: 199.9,
-      imagem:
-        'https://images.unsplash.com/photo-1512436991641-6745cdb1723f',
-    },
-  ]);
-
-  const removerItem = (id: string) => {
-    setProdutos((prev) =>
-      prev.filter((item) => item.id !== id)
-    );
-  };
-
-  const total = produtos.reduce(
-    (soma, item) => soma + item.preco,
-    0
-  );
-
-  const finalizarCompra = () => {
-    if (produtos.length === 0) {
-      Alert.alert(
-        'Carrinho vazio',
-        'Adicione produtos ao carrinho'
-      );
-      return;
-    }
-
-    Alert.alert(
-      'Compra Finalizada',
-      `Total pago: R$ ${total.toFixed(2)}`
-    );
-  };
+  const router = useRouter();
 
   return (
     <View style={styles.container}>
-      {/* TÍTULO */}
       <Text style={styles.titulo}>
         Meu Carrinho
       </Text>
 
-      {/* LISTA */}
-      <FlatList
-        data={produtos}
-        keyExtractor={(item) => item.id}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          paddingBottom: 140,
-        }}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            {/* IMAGEM */}
-            <Image
-              source={{ uri: item.imagem }}
-              style={styles.imagem}
-            />
-
-            {/* INFO */}
-            <View style={styles.info}>
-              <Text style={styles.nome}>
-                {item.nome}
-              </Text>
-
-              <Text style={styles.preco}>
-                R$ {item.preco.toFixed(2)}
-              </Text>
-
-              {/* BOTÃO REMOVER */}
-              <TouchableOpacity
-                style={styles.botaoRemover}
-                onPress={() =>
-                  removerItem(item.id)
-                }
-              >
-                <Text style={styles.textoBotao}>
-                  Remover
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        )}
-      />
-
-      {/* FOOTER */}
-      <View style={styles.footer}>
-        <Text style={styles.total}>
-          Total: R$ {total.toFixed(2)}
+      <View style={styles.card}>
+        <Text style={styles.nomeProduto}>
+          Jaqueta Vermelha Premium
         </Text>
 
-        <TouchableOpacity
-          style={styles.botaoFinalizar}
-          onPress={finalizarCompra}
-        >
-          <Text style={styles.textoFinalizar}>
-            Finalizar Compra
-          </Text>
-        </TouchableOpacity>
+        <Text style={styles.preco}>
+          R$ 249,90
+        </Text>
       </View>
+
+      <View style={styles.totalContainer}>
+        <Text style={styles.total}>
+          Total: R$ 249,90
+        </Text>
+      </View>
+
+      <TouchableOpacity style={styles.botaoFinalizar}>
+        <Text style={styles.textoBotao}>
+          Finalizar Compra
+        </Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.botaoVoltar}
+        onPress={() => router.push('/')}
+      >
+        <Text style={styles.textoVoltar}>
+          Continuar Comprando
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -124,93 +53,69 @@ export default function Carrinho() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f2f2f2',
-    paddingTop: 50,
+    backgroundColor: '#F8F5F0',
+    padding: 20,
+    justifyContent: 'center',
   },
 
   titulo: {
     fontSize: 30,
     fontWeight: 'bold',
+    color: '#C1121F',
     textAlign: 'center',
-    color: '#b30000',
-    marginBottom: 20,
+    marginBottom: 30,
   },
 
   card: {
-    backgroundColor: '#fff',
-    marginHorizontal: 15,
+    backgroundColor: '#FFF',
+    padding: 20,
+    borderRadius: 15,
     marginBottom: 20,
-    borderRadius: 18,
-    overflow: 'hidden',
-    elevation: 4,
-    borderWidth: 1,
-    borderColor: '#ddd',
   },
 
-  imagem: {
-    width: '100%',
-    height: 240,
-  },
-
-  info: {
-    padding: 15,
-  },
-
-  nome: {
-    fontSize: 22,
+  nomeProduto: {
+    fontSize: 20,
+    color: '#111',
     fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 8,
   },
 
   preco: {
-    fontSize: 20,
-    color: '#b30000',
+    fontSize: 22,
+    color: '#C1121F',
+    marginTop: 10,
     fontWeight: 'bold',
-    marginBottom: 15,
   },
 
-  botaoRemover: {
-    backgroundColor: '#000',
-    padding: 14,
-    borderRadius: 12,
-    alignItems: 'center',
-  },
-
-  textoBotao: {
-    color: '#fff',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-
-  footer: {
-    position: 'absolute',
-    bottom: 0,
-    width: '100%',
-    backgroundColor: '#fff',
-    padding: 20,
-    borderTopWidth: 1,
-    borderColor: '#ddd',
+  totalContainer: {
+    marginVertical: 20,
   },
 
   total: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 15,
-    textAlign: 'center',
+    color: '#111',
   },
 
   botaoFinalizar: {
-    backgroundColor: '#b30000',
-    padding: 16,
-    borderRadius: 14,
+    backgroundColor: '#C1121F',
+    padding: 15,
+    borderRadius: 12,
     alignItems: 'center',
   },
 
-  textoFinalizar: {
-    color: '#fff',
-    fontSize: 18,
+  textoBotao: {
+    color: '#FFF',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+
+  botaoVoltar: {
+    marginTop: 15,
+    alignItems: 'center',
+  },
+
+  textoVoltar: {
+    color: '#111',
     fontWeight: 'bold',
   },
 });

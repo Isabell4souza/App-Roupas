@@ -3,223 +3,141 @@ import {
   View,
   Text,
   StyleSheet,
+  FlatList,
   Image,
-  ScrollView,
   TouchableOpacity,
-  Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-const router = useRouter();
+const produtos = [
+  {
+    id: '1',
+    nome: 'Jaqueta Vermelha Premium',
+    preco: 'R$ 249,90',
+    descricao: 'Jaqueta moderna e elegante.',
+    imagem:
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab',
+  },
+  {
+    id: '2',
+    nome: 'Camiseta Oversized',
+    preco: 'R$ 89,90',
+    descricao: 'Conforto e estilo para o dia a dia.',
+    imagem:
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27',
+  },
+  {
+    id: '3',
+    nome: 'Calça Cargo Black',
+    preco: 'R$ 179,90',
+    descricao: 'Visual urbano e sofisticado.',
+    imagem:
+      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246',
+  },
+];
 
-export default function Index() {
-  const entrar = () => {
-    Alert.alert('Entrar');
-  };
-
-  const cadastro = () => {
-    Alert.alert('Cadastro');
-  };
+export default function Home() {
+  const router = useRouter();
 
   return (
-    <ScrollView style={styles.container}>
-      {/* LOGO */}
-      <View style={styles.logoContainer}>
-        <View style={styles.logoCircle}>
-          <Text style={styles.logoText}>V</Text>
-        </View>
+    <View style={styles.container}>
+      <Text style={styles.titulo}>Urban Style</Text>
 
-        <Text style={styles.nomeLoja}>VIMI Modas</Text>
+      <FlatList
+        data={produtos}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <Image
+              source={{ uri: item.imagem }}
+              style={styles.imagem}
+            />
 
-        <Text style={styles.slogan}>
-          Moda moderna, elegante e acessível
-        </Text>
-      </View>
+            <Text style={styles.nome}>{item.nome}</Text>
 
-      {/* IMAGEM 1 */}
-      <View style={styles.card}>
-        <Image
-          source={{
-            uri: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c',
-          }}
-          style={styles.imagem}
-        />
+            <Text style={styles.descricao}>
+              {item.descricao}
+            </Text>
 
-        <View style={styles.info}>
-          <Text style={styles.titulo}>
-            Quem Somos
-          </Text>
+            <Text style={styles.preco}>
+              {item.preco}
+            </Text>
 
-          <Text style={styles.descricao}>
-            A VIMI Modas nasceu para trazer
-            roupas modernas, elegantes e
-            confortáveis para todos os estilos.
-          </Text>
-        </View>
-      </View>
-
-      {/* IMAGEM 2 */}
-      <View style={styles.card}>
-        <Image
-          source={{
-            uri: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b',
-          }}
-          style={styles.imagem}
-        />
-
-        <View style={styles.info}>
-          <Text style={styles.titulo}>
-            Nossa Missão
-          </Text>
-
-          <Text style={styles.descricao}>
-            Oferecer moda de qualidade com
-            preços acessíveis, valorizando
-            autoestima e autenticidade.
-          </Text>
-        </View>
-      </View>
-
-      {/* IMAGEM 3 */}
-      <View style={styles.card}>
-        <Image
-          source={{
-            uri: 'https://images.unsplash.com/photo-1483985988355-763728e1935b',
-          }}
-          style={styles.imagem}
-        />
-
-        <View style={styles.info}>
-          <Text style={styles.titulo}>
-            Estilo e Tendência
-          </Text>
-
-          <Text style={styles.descricao}>
-            Trabalhamos com as principais
-            tendências da moda feminina e
-            masculina.
-          </Text>
-        </View>
-      </View>
-
-      {/* BOTÕES */}
-      <View style={styles.botoes}>
-
-
-        <TouchableOpacity
-          style={styles.botaoEntrar}
-          onPress={() => router.push('/entrar')}
-        >
-          <Text style={styles.textoBotao}>Entrar</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.botaoCadastro}
-          onPress={() => router.push('/explore')}
-        >
-          <Text style={styles.textoBotao}>Cadastro</Text>
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
+            <TouchableOpacity
+              style={styles.botao}
+              onPress={() => router.push('/carrinho')}
+            >
+              <Text style={styles.textoBotao}>
+                Comprar
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-  },
-
-  logoContainer: {
-    alignItems: 'center',
+    backgroundColor: '#F8F5F0',
     paddingTop: 50,
-    paddingBottom: 30,
-    backgroundColor: '#000',
+    paddingHorizontal: 15,
   },
 
-  logoCircle: {
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: '#c0392b',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 15,
-    borderWidth: 3,
-    borderColor: '#fff',
-  },
-
-  logoText: {
-    color: '#fff',
-    fontSize: 42,
+  titulo: {
+    fontSize: 30,
     fontWeight: 'bold',
-  },
-
-  nomeLoja: {
-    color: '#fff',
-    fontSize: 32,
-    fontWeight: 'bold',
-  },
-
-  slogan: {
-    color: '#ccc',
-    marginTop: 8,
-    fontSize: 16,
+    color: '#C1121F',
+    textAlign: 'center',
+    marginBottom: 20,
   },
 
   card: {
-    backgroundColor: '#fff',
-    margin: 15,
-    borderRadius: 15,
-    overflow: 'hidden',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 15,
+    marginBottom: 20,
     elevation: 5,
   },
 
   imagem: {
     width: '100%',
     height: 250,
+    borderRadius: 15,
   },
 
-  info: {
-    padding: 15,
-  },
-
-  titulo: {
-    fontSize: 24,
+  nome: {
+    fontSize: 20,
     fontWeight: 'bold',
-    color: '#c0392b',
-    marginBottom: 10,
+    color: '#111111',
+    marginTop: 10,
   },
 
   descricao: {
-    fontSize: 16,
-    color: '#444',
-    lineHeight: 24,
+    fontSize: 14,
+    color: '#555',
+    marginVertical: 5,
   },
 
-  botoes: {
-    padding: 20,
-    gap: 15,
+  preco: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#C1121F',
+    marginVertical: 10,
   },
 
-  botaoEntrar: {
-    backgroundColor: '#000',
-    padding: 15,
+  botao: {
+    backgroundColor: '#C1121F',
+    padding: 14,
     borderRadius: 12,
     alignItems: 'center',
-  },
-
-  botaoCadastro: {
-    backgroundColor: '#c0392b',
-    padding: 15,
-    borderRadius: 12,
-    alignItems: 'center',
-    marginBottom: 30,
   },
 
   textoBotao: {
-    color: '#fff',
-    fontSize: 18,
+    color: '#FFF',
     fontWeight: 'bold',
+    fontSize: 16,
   },
 });
