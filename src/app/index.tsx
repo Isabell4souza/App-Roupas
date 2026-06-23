@@ -1,151 +1,88 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
-  FlatList,
-  Image,
-  TouchableOpacity,
   StyleSheet,
-} from "react-native";
-import { router } from "expo-router";
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
 
-const produtos = [
-  {
-    id: "1",
-    nome: "Camisa Premium",
-    preco: 89.90,
-    descricao: "Camisa de algodão premium confortável.",
-    imagem:
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
-  },
-  {
-    id: "2",
-    nome: "Moletom Vermelho",
-    preco: 149.90,
-    descricao: "Moletom estiloso para dias frios.",
-    imagem:
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27",
-  },
-  {
-    id: "3",
-    nome: "Jaqueta Black",
-    preco: 249.90,
-    descricao: "Jaqueta moderna e elegante.",
-    imagem:
-      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246",
-  },
-];
+import { useRouter } from 'expo-router';
 
 export default function Home() {
-  function comprar(produto: any) {
-    router.push({
-      pathname: "/carrinho",
-      params: {
-        id: produto.id,
-        nome: produto.nome,
-        preco: produto.preco,
-        descricao: produto.descricao,
-        imagem: produto.imagem,
-      },
-    });
-  }
+  const router = useRouter();
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>RED STORE</Text>
+    <ScrollView style={styles.container}>
+      <Text style={styles.logo}>RED STYLE</Text>
 
-      <FlatList
-        data={produtos}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <Image
-              source={{ uri: item.imagem }}
-              style={styles.imagem}
-            />
+      <Text style={styles.slogan}>
+        Moda Masculina e Feminina
+      </Text>
 
-            <Text style={styles.nome}>{item.nome}</Text>
+      <View style={styles.banner}>
+        <Text style={styles.bannerText}>
+          Nova Coleção 2026
+        </Text>
+      </View>
 
-            <Text style={styles.preco}>
-              R$ {item.preco.toFixed(2)}
-            </Text>
+      <View style={styles.card}>
+        <Text style={styles.nome}>Vestidos Premium</Text>
+        <Text>Peças elegantes para todas as ocasiões.</Text>
+      </View>
 
-            <Text style={styles.descricao}>
-              {item.descricao}
-            </Text>
+      <View style={styles.card}>
+        <Text style={styles.nome}>Camisas Sociais</Text>
+        <Text>Conforto e sofisticação para seu dia.</Text>
+      </View>
 
-            <TouchableOpacity
-              style={styles.botao}
-              onPress={() => comprar(item)}
-            >
-              <Text style={styles.textoBotao}>
-                Comprar
-              </Text>
-            </TouchableOpacity>
-          </View>
-        )}
-      />
-    </View>
+      <View style={styles.card}>
+        <Text style={styles.nome}>Jaquetas Modernas</Text>
+        <Text>Tendências da moda atual.</Text>
+      </View>
+
+      <TouchableOpacity
+        style={styles.botao}
+        onPress={() => router.push('/roupafeminina')}
+      >
+        <Text style={styles.botaoTexto}>Moda Feminina</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.botao}
+        onPress={() => router.push('/roupamasculina')}
+      >
+        <Text style={styles.botaoTexto}>Moda Masculina</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.botaoCarrinho}
+        onPress={() => router.push('/carrinho')}
+      >
+        <Text style={styles.botaoTexto}>Ver Carrinho</Text>
+      </TouchableOpacity>
+
+      <View style={styles.footer}>
+        <Text style={styles.footerTitulo}>RED STYLE</Text>
+        <Text style={styles.footerTexto}>© 2026 Todos os direitos reservados.</Text>
+        <Text style={styles.footerTexto}>Moda • Elegância • Estilo</Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#F5F1E8",
-    padding: 10,
-  },
-
-  titulo: {
-    fontSize: 30,
-    fontWeight: "bold",
-    color: "#8B0000",
-    textAlign: "center",
-    marginVertical: 20,
-  },
-
-  card: {
-    backgroundColor: "#111",
-    borderRadius: 15,
-    padding: 15,
-    marginBottom: 20,
-  },
-
-  imagem: {
-    width: "100%",
-    height: 250,
-    borderRadius: 12,
-  },
-
-  nome: {
-    color: "#FFF",
-    fontSize: 22,
-    fontWeight: "bold",
-    marginTop: 10,
-  },
-
-  preco: {
-    color: "#FF4444",
-    fontSize: 20,
-    marginVertical: 8,
-    fontWeight: "bold",
-  },
-
-  descricao: {
-    color: "#DDD",
-    marginBottom: 15,
-  },
-
-  botao: {
-    backgroundColor: "#B22222",
-    padding: 14,
-    borderRadius: 10,
-    alignItems: "center",
-  },
-
-  textoBotao: {
-    color: "#FFF",
-    fontWeight: "bold",
-    fontSize: 16,
-  },
+  container: { flex: 1, backgroundColor: '#F8F4EF' },
+  logo: { fontSize: 34, fontWeight: 'bold', textAlign: 'center', color: '#8B0000', marginTop: 40 },
+  slogan: { textAlign: 'center', fontSize: 18, marginBottom: 20 },
+  banner: { backgroundColor: '#8B0000', margin: 20, padding: 40, borderRadius: 12 },
+  bannerText: { color: '#fff', fontSize: 24, textAlign: 'center', fontWeight: 'bold' },
+  card: { backgroundColor: '#fff', marginHorizontal: 20, marginBottom: 15, padding: 20, borderRadius: 12 },
+  nome: { fontSize: 18, fontWeight: 'bold' },
+  botao: { backgroundColor: '#8B0000', marginHorizontal: 20, marginBottom: 10, padding: 15, borderRadius: 10 },
+  botaoCarrinho: { backgroundColor: '#000', marginHorizontal: 20, marginBottom: 30, padding: 15, borderRadius: 10 },
+  botaoTexto: { color: '#fff', textAlign: 'center', fontWeight: 'bold' },
+  footer: { backgroundColor: '#111', padding: 25 },
+  footerTitulo: { color: '#fff', fontSize: 20, textAlign: 'center', fontWeight: 'bold' },
+  footerTexto: { color: '#ccc', textAlign: 'center', marginTop: 5 },
 });

@@ -1,111 +1,63 @@
-import React from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Image,
-  TouchableOpacity,
-} from "react-native";
-import { useLocalSearchParams, router } from "expo-router";
+import React, { useContext } from 'react';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { CarrinhoContext } from '../context/CarrinhoContext';
 
 export default function Carrinho() {
-  const {
-    nome,
-    preco,
-    descricao,
-    imagem,
-  } = useLocalSearchParams();
+  const { carrinho } = useContext(CarrinhoContext);
+
+  // Garantimos que carrinho exista antes de usar o reduce
+  const listaCarrinho = carrinho || [];
+
+  const calcularTotal = () => {
+    return listaCarrinho.reduce((total, item) => {
+      // Remove "R$ ", troca vírgula por ponto e converte para número
+      const precoNumerico = parseFloat(
+        item.preco.replace('R$ ', '').replace(',', '.')
+      );
+      return total + (isNaN(precoNumerico) ? 0 : precoNumerico);
+    }, 0);
+  };
+
+  const total = calcularTotal();
 
   return (
     <View style={styles.container}>
       <Text style={styles.titulo}>Meu Carrinho</Text>
 
-      <View style={styles.card}>
-        <Image
-          source={{ uri: imagem as string }}
-          style={styles.imagem}
-        />
+      <FlatList
+        data={listaCarrinho}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <Text style={styles.nome}>{item.nome}</Text>
+            <Text style={styles.preco}>{item.preco}</Text>
+            <Text style={styles.descricao}>{item.descricao}</Text>
+          </View>
+        )}
+        ListEmptyComponent={
+          <Text style={styles.vazio}>Nenhum produto adicionado.</Text>
+        }
+      />
 
-        <Text style={styles.nome}>
-          {nome}
-        </Text>
-
-        <Text style={styles.preco}>
-          R$ {preco}
-        </Text>
-
-        <Text style={styles.descricao}>
-          {descricao}
-        </Text>
-
-        <TouchableOpacity
-          style={styles.botao}
-          onPress={() => router.back()}
-        >
-          <Text style={styles.textoBotao}>
-            Continuar Comprando
+      {listaCarrinho.length > 0 && (
+        <View style={styles.footer}>
+          <Text style={styles.totalTexto}>
+            Total: R$ {total.toFixed(2).replace('.', ',')}
           </Text>
-        </TouchableOpacity>
-      </View>
+        </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#F5F1E8",
-    padding: 20,
-  },
-
-  titulo: {
-    fontSize: 30,
-    fontWeight: "bold",
-    color: "#8B0000",
-    textAlign: "center",
-    marginBottom: 20,
-  },
-
-  card: {
-    backgroundColor: "#111",
-    borderRadius: 15,
-    padding: 15,
-  },
-
-  imagem: {
-    width: "100%",
-    height: 300,
-    borderRadius: 12,
-  },
-
-  nome: {
-    color: "#FFF",
-    fontSize: 24,
-    fontWeight: "bold",
-    marginTop: 15,
-  },
-
-  preco: {
-    color: "#FF4444",
-    fontSize: 22,
-    marginVertical: 10,
-    fontWeight: "bold",
-  },
-
-  descricao: {
-    color: "#DDD",
-    marginBottom: 20,
-  },
-
-  botao: {
-    backgroundColor: "#8B0000",
-    padding: 15,
-    borderRadius: 10,
-    alignItems: "center",
-  },
-
-  textoBotao: {
-    color: "#FFF",
-    fontWeight: "bold",
-  },
+  container: { flex: 1, padding: 20, backgroundColor: '#F8F4EF' },
+  titulo: { fontSize: 28, fontWeight: 'bold', color: '#8B0000', marginBottom: 20, textAlign: 'center' },
+  card: { backgroundColor: '#fff', padding: 15, borderRadius: 10, marginBottom: 10, elevation: 2 },
+  nome: { fontSize: 18, fontWeight: 'bold' },
+  preco: { color: '#8B0000', fontWeight: 'bold', marginVertical: 4 },
+  descricao: { color: '#666' },
+  vazio: { textAlign: 'center', marginTop: 50, fontSize: 18 },
+  footer: { borderTopWidth: 1, borderTopColor: '#ddd', paddingTop: 15, marginTop: 10, alignItems: 'flex-end' },
+  totalTexto: { fontSize: 22, fontWeight: 'bold', color: '#222' },
 });
