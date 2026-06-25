@@ -7,13 +7,16 @@ import {
   TouchableOpacity,
 } from 'react-native';
 
-import { useRouter } from 'expo-router';
+import { useRouter, Stack } from 'expo-router';
 
 export default function Home() {
   const router = useRouter();
 
   return (
     <ScrollView style={styles.container}>
+      {/* Oculta o título "index" */}
+      <Stack.Screen options={{ headerShown: false }} />
+
       <Text style={styles.logo}>RED STYLE</Text>
 
       <Text style={styles.slogan}>
@@ -62,6 +65,14 @@ export default function Home() {
         <Text style={styles.botaoTexto}>Ver Carrinho</Text>
       </TouchableOpacity>
 
+      {/* Botão de Compartilhar adicionado abaixo */}
+      <TouchableOpacity
+        style={styles.botaoCompartilhar}
+        onPress={() => router.push('/compartilhar')}
+      >
+        <Text style={styles.botaoTexto}>Compartilhar Loja</Text>
+      </TouchableOpacity>
+
       <View style={styles.footer}>
         <Text style={styles.footerTitulo}>RED STYLE</Text>
         <Text style={styles.footerTexto}>© 2026 Todos os direitos reservados.</Text>
@@ -80,7 +91,9 @@ const styles = StyleSheet.create({
   card: { backgroundColor: '#fff', marginHorizontal: 20, marginBottom: 15, padding: 20, borderRadius: 12 },
   nome: { fontSize: 18, fontWeight: 'bold' },
   botao: { backgroundColor: '#8B0000', marginHorizontal: 20, marginBottom: 10, padding: 15, borderRadius: 10 },
-  botaoCarrinho: { backgroundColor: '#000', marginHorizontal: 20, marginBottom: 30, padding: 15, borderRadius: 10 },
+  botaoCarrinho: { backgroundColor: '#000', marginHorizontal: 20, marginBottom: 10, padding: 15, borderRadius: 10 },
+  // Estilo para o novo botão de compartilhar
+  botaoCompartilhar: { backgroundColor: '#555', marginHorizontal: 20, marginBottom: 30, padding: 15, borderRadius: 10 },
   botaoTexto: { color: '#fff', textAlign: 'center', fontWeight: 'bold' },
   footer: { backgroundColor: '#111', padding: 25 },
   footerTitulo: { color: '#fff', fontSize: 20, textAlign: 'center', fontWeight: 'bold' },

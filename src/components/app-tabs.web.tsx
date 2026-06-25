@@ -33,6 +33,9 @@ export default function AppTabs() {
           <TabTrigger name="carrinho" href="/carrinho" asChild>
             <TabButton>Carrinho</TabButton>
           </TabTrigger>
+          <TabTrigger name="compartilhar" href="/compartilhar" asChild>
+            <TabButton>Share</TabButton>
+          </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>
